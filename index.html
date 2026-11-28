@@ -8,7 +8,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -18,21 +18,23 @@
   --gold:#c99b45;
   --gold-light:#e8c987;
   --cream:#faf6ef;
-  --white:#ffffff;
+  --white:#fff;
   --ink:#1d2520;
   --muted:#68736c;
-  --radius:24px;
-  --shadow:0 24px 60px rgba(18,60,43,.12);
+  --radius:22px;
+  --shadow:0 18px 45px rgba(18,60,43,.12);
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
+
 body{
   font-family:'Inter',sans-serif;
   background:var(--cream);
   color:var(--ink);
-  line-height:1.75;
+  line-height:1.7;
   overflow-x:hidden;
+  padding-bottom:76px;
 }
 
 img{display:block;max-width:100%}
@@ -40,46 +42,45 @@ a{text-decoration:none;color:inherit}
 button{font-family:inherit}
 
 .container{
-  width:min(1200px,92%);
+  width:min(1200px,100%);
+  padding:0 20px;
   margin:0 auto;
 }
 
-.section{
-  padding:110px 0;
-}
+.section{padding:70px 0}
 
 .eyebrow{
   display:inline-flex;
   align-items:center;
-  gap:10px;
-  font-size:.75rem;
-  font-weight:600;
-  letter-spacing:.22em;
+  gap:8px;
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.18em;
   text-transform:uppercase;
   color:var(--gold);
-  margin-bottom:20px;
+  margin-bottom:14px;
 }
 
 .eyebrow::before{
   content:"";
-  width:38px;
-  height:1px;
+  width:26px;
+  height:2px;
   background:var(--gold);
 }
 
 h1,h2,h3{
   font-family:'Fraunces',serif;
   color:var(--green);
-  line-height:1.08;
+  line-height:1.1;
 }
 
 h2{
-  font-size:clamp(2.2rem,4.5vw,3.6rem);
-  margin-bottom:20px;
+  font-size:clamp(1.75rem,6vw,3.4rem);
+  margin-bottom:16px;
 }
 
 p.lead{
-  font-size:1.08rem;
+  font-size:1rem;
   color:var(--muted);
   max-width:640px;
 }
@@ -88,48 +89,28 @@ p.lead{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:12px;
-  padding:17px 34px;
+  gap:10px;
+  min-height:56px;
+  padding:16px 28px;
   border-radius:100px;
-  font-size:.95rem;
+  font-size:1rem;
   font-weight:600;
   border:none;
   cursor:pointer;
-  transition:.3s ease;
+  transition:.25s ease;
+  width:100%;
 }
 
-.btn-dark{
-  background:var(--green);
-  color:#fff;
-}
-
-.btn-dark:hover{
-  background:var(--green-dark);
-  transform:translateY(-3px);
-  box-shadow:0 18px 35px rgba(18,60,43,.25);
-}
-
-.btn-gold{
-  background:var(--gold);
-  color:#fff;
-}
-
-.btn-gold:hover{
-  background:#b4873a;
-  transform:translateY(-3px);
-  box-shadow:0 18px 35px rgba(201,155,69,.3);
-}
-
+.btn-dark{background:var(--green);color:#fff}
+.btn-dark:hover{background:var(--green-dark)}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:#b4873a}
 .btn-light{
-  background:rgba(255,255,255,.14);
+  background:rgba(255,255,255,.15);
   color:#fff;
-  border:1px solid rgba(255,255,255,.35);
+  border:1px solid rgba(255,255,255,.4);
 }
-
-.btn-light:hover{
-  background:#fff;
-  color:var(--green);
-}
+.btn-light:hover{background:#fff;color:var(--green)}
 
 /* HEADER */
 .header{
@@ -138,117 +119,111 @@ p.lead{
   left:0;
   width:100%;
   z-index:1000;
-  padding:22px 0;
-  transition:.35s ease;
-}
-
-.header.scrolled{
-  background:rgba(250,246,239,.94);
-  backdrop-filter:blur(14px);
-  padding:12px 0;
-  box-shadow:0 10px 30px rgba(18,60,43,.08);
+  padding:14px 0;
+  background:rgba(11,42,30,.92);
+  backdrop-filter:blur(12px);
 }
 
 .nav{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:25px;
+  gap:12px;
 }
 
-.brand{
-  display:flex;
-  align-items:center;
-  gap:14px;
-}
+.brand{display:flex;align-items:center;gap:10px}
 
 .brand-mark{
-  width:52px;
-  height:52px;
+  width:44px;
+  height:44px;
+  flex:0 0 44px;
   border-radius:50%;
   display:grid;
   place-items:center;
   background:var(--gold);
   color:#fff;
-  font-size:1.35rem;
+  font-size:1.1rem;
   font-family:'Fraunces',serif;
 }
 
 .brand-text strong{
   display:block;
   font-family:'Fraunces',serif;
-  font-size:1.12rem;
+  font-size:.95rem;
   color:#fff;
   line-height:1.15;
 }
 
 .brand-text span{
   display:block;
-  font-size:.68rem;
-  letter-spacing:.18em;
+  font-size:.6rem;
+  letter-spacing:.15em;
   text-transform:uppercase;
   color:rgba(255,255,255,.7);
 }
 
-.header.scrolled .brand-text strong{color:var(--green)}
-.header.scrolled .brand-text span{color:var(--muted)}
-
-.menu{
-  display:flex;
-  align-items:center;
-  gap:32px;
-}
-
-.menu a{
-  font-size:.92rem;
-  font-weight:500;
-  color:rgba(255,255,255,.88);
-  transition:.25s;
-}
-
-.header.scrolled .menu a{color:var(--ink)}
-
-.menu a:hover{color:var(--gold)}
-
-.header-cta{
-  display:inline-flex;
-  padding:12px 25px;
-  border-radius:100px;
-  background:var(--gold);
-  color:#fff;
-  font-size:.88rem;
-  font-weight:600;
-  transition:.3s;
-}
-
-.header-cta:hover{
-  background:#b4873a;
-  transform:translateY(-2px);
-}
-
 .burger{
-  display:none;
-  width:48px;
-  height:48px;
+  width:46px;
+  height:46px;
   border:none;
   border-radius:14px;
   background:rgba(255,255,255,.16);
   color:#fff;
-  font-size:1.35rem;
+  font-size:1.25rem;
   cursor:pointer;
+  display:grid;
+  place-items:center;
 }
 
-.header.scrolled .burger{
-  background:var(--green-soft);
-  color:var(--green);
+.menu{
+  position:fixed;
+  top:0;
+  right:-100%;
+  width:min(330px,88%);
+  height:100vh;
+  padding:110px 28px 40px;
+  background:var(--green-dark);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  transition:.4s ease;
+  box-shadow:-25px 0 70px rgba(0,0,0,.35);
+  z-index:1100;
+}
+
+.menu.open{right:0}
+
+.menu a{
+  padding:16px 18px;
+  border-radius:14px;
+  color:#fff;
+  font-size:1.05rem;
+  font-weight:500;
+  background:rgba(255,255,255,.06);
+}
+
+.menu a:active{background:rgba(255,255,255,.15)}
+
+.menu-close{
+  position:absolute;
+  top:22px;
+  right:22px;
+  width:44px;
+  height:44px;
+  border:none;
+  border-radius:50%;
+  background:rgba(255,255,255,.14);
+  color:#fff;
+  font-size:1.2rem;
+  cursor:pointer;
 }
 
 /* HERO */
 .hero{
   position:relative;
-  min-height:100vh;
+  min-height:92vh;
   display:flex;
-  align-items:center;
+  align-items:flex-end;
   background:var(--green-dark);
   color:#fff;
   overflow:hidden;
@@ -258,34 +233,27 @@ p.lead{
   position:absolute;
   inset:0;
   background:url('images/1.jpg') center/cover no-repeat;
-  opacity:.38;
-  transform:scale(1.05);
-  animation:slowZoom 25s ease-in-out infinite alternate;
-}
-
-@keyframes slowZoom{
-  from{transform:scale(1.05)}
-  to{transform:scale(1.16)}
+  opacity:.35;
 }
 
 .hero::after{
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(100deg,rgba(11,42,30,.96) 8%,rgba(11,42,30,.82) 48%,rgba(11,42,30,.45));
+  background:linear-gradient(180deg,rgba(11,42,30,.55),rgba(11,42,30,.95));
 }
 
 .hero-inner{
   position:relative;
   z-index:2;
-  padding:165px 0 120px;
+  width:100%;
+  padding:130px 0 40px;
 }
 
 .hero h1{
   color:#fff;
-  font-size:clamp(3rem,7.5vw,6rem);
-  max-width:900px;
-  margin-bottom:28px;
+  font-size:clamp(2.4rem,10vw,4.6rem);
+  margin-bottom:18px;
 }
 
 .hero h1 em{
@@ -294,204 +262,141 @@ p.lead{
 }
 
 .hero p{
-  max-width:620px;
-  font-size:1.1rem;
-  color:rgba(255,255,255,.82);
-  margin-bottom:42px;
+  font-size:1rem;
+  color:rgba(255,255,255,.85);
+  margin-bottom:28px;
 }
 
 .hero-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:16px;
-  margin-bottom:75px;
+  display:grid;
+  gap:12px;
+  margin-bottom:35px;
 }
 
 .hero-cards{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-  max-width:900px;
+  gap:10px;
 }
 
 .hero-card{
-  background:rgba(255,255,255,.08);
-  border:1px solid rgba(255,255,255,.14);
-  padding:24px;
-  border-radius:20px;
-  backdrop-filter:blur(8px);
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.16);
+  padding:18px;
+  border-radius:18px;
 }
 
 .hero-card span{
   display:block;
-  font-size:.72rem;
-  letter-spacing:.18em;
+  font-size:.65rem;
+  letter-spacing:.16em;
   text-transform:uppercase;
   color:var(--gold-light);
-  margin-bottom:8px;
+  margin-bottom:5px;
 }
 
 .hero-card strong{
   font-family:'Fraunces',serif;
-  font-size:1.22rem;
+  font-size:1.05rem;
   color:#fff;
 }
 
 /* INTRO */
 .intro-grid{
   display:grid;
-  grid-template-columns:1.05fr .95fr;
-  gap:80px;
-  align-items:center;
-}
-
-.intro-images{
-  position:relative;
+  gap:45px;
 }
 
 .intro-main{
   width:100%;
-  height:540px;
+  height:330px;
   object-fit:cover;
-  border-radius:30px;
+  border-radius:24px;
   box-shadow:var(--shadow);
 }
 
 .intro-small{
-  position:absolute;
-  right:-35px;
-  bottom:-55px;
-  width:260px;
-  height:300px;
-  object-fit:cover;
-  border-radius:24px;
-  border:10px solid var(--cream);
-  box-shadow:var(--shadow);
+  display:none;
 }
 
 .intro-badge{
-  position:absolute;
-  left:-30px;
-  top:45px;
+  display:inline-block;
+  margin-top:-35px;
+  margin-left:20px;
   background:var(--green);
   color:#fff;
-  padding:26px 30px;
-  border-radius:22px;
+  padding:18px 22px;
+  border-radius:18px;
   box-shadow:var(--shadow);
+  position:relative;
+  z-index:2;
 }
 
 .intro-badge strong{
   display:block;
   font-family:'Fraunces',serif;
-  font-size:2.4rem;
+  font-size:1.7rem;
   color:var(--gold-light);
   line-height:1;
 }
 
-.intro-badge span{
-  font-size:.82rem;
-  color:rgba(255,255,255,.8);
-}
+.intro-badge span{font-size:.78rem;color:rgba(255,255,255,.8)}
 
 .quote{
-  margin-top:38px;
-  padding:26px 30px;
+  margin-top:28px;
+  padding:22px;
   background:var(--green-soft);
   border-left:4px solid var(--gold);
-  border-radius:0 20px 20px 0;
+  border-radius:0 18px 18px 0;
   font-family:'Fraunces',serif;
-  font-size:1.22rem;
+  font-size:1.1rem;
   color:var(--green);
 }
 
 /* SERVICES */
-.services{
-  background:var(--white);
-}
+.services{background:var(--white)}
 
 .services-grid{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:24px;
-  margin-top:60px;
+  gap:16px;
+  margin-top:40px;
 }
 
 .service{
   background:var(--cream);
   border:1px solid rgba(18,60,43,.08);
-  padding:42px 32px;
-  border-radius:26px;
-  transition:.35s ease;
-}
-
-.service:hover{
-  background:var(--green);
-  transform:translateY(-8px);
-}
-
-.service:hover h3,
-.service:hover p{color:#fff}
-
-.service:hover .service-icon{
-  background:rgba(255,255,255,.14);
-  color:var(--gold-light);
+  padding:28px 22px;
+  border-radius:22px;
 }
 
 .service-icon{
-  width:68px;
-  height:68px;
-  border-radius:20px;
+  width:56px;
+  height:56px;
+  border-radius:18px;
   display:grid;
   place-items:center;
-  font-size:1.7rem;
+  font-size:1.4rem;
   background:#fff;
   color:var(--green);
-  margin-bottom:26px;
-  box-shadow:0 10px 25px rgba(18,60,43,.08);
+  margin-bottom:18px;
+  box-shadow:0 8px 20px rgba(18,60,43,.08);
 }
 
-.service h3{
-  font-size:1.45rem;
-  margin-bottom:12px;
-}
-
-.service p{
-  color:var(--muted);
-  font-size:.96rem;
-}
+.service h3{font-size:1.25rem;margin-bottom:8px}
+.service p{color:var(--muted);font-size:.95rem}
 
 /* GALLERY */
 .gallery-grid{
   display:grid;
-  grid-template-columns:repeat(12,1fr);
-  gap:18px;
-  margin-top:60px;
+  gap:14px;
+  margin-top:40px;
 }
 
 .gallery-grid img{
   width:100%;
-  height:100%;
+  height:230px;
   object-fit:cover;
-  border-radius:22px;
-  transition:.45s ease;
+  border-radius:20px;
 }
-
-.gallery-grid img:hover{
-  transform:scale(1.02);
-  box-shadow:var(--shadow);
-}
-
-.g1{grid-column:span 5;height:420px}
-.g2{grid-column:span 4;height:420px}
-.g3{grid-column:span 3;height:420px}
-.g4{grid-column:span 4;height:300px}
-.g5{grid-column:span 4;height:300px}
-.g6{grid-column:span 4;height:300px}
-.g7{grid-column:span 6;height:340px}
-.g8{grid-column:span 6;height:340px}
-.g9{grid-column:span 4;height:300px}
-.g10{grid-column:span 4;height:300px}
-.g11{grid-column:span 4;height:300px}
 
 /* EVENTS */
 .events{
@@ -501,278 +406,247 @@ p.lead{
 
 .events h2,
 .events .eyebrow{color:#fff}
-
 .events .eyebrow{color:var(--gold-light)}
-
 .events p.lead{color:rgba(255,255,255,.78)}
 
 .event-grid{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
-  margin-top:60px;
+  gap:14px;
+  margin-top:40px;
 }
 
 .event{
-  background:rgba(255,255,255,.07);
-  border:1px solid rgba(255,255,255,.13);
-  padding:34px;
-  border-radius:24px;
-  transition:.3s;
-}
-
-.event:hover{
-  background:rgba(255,255,255,.13);
-  transform:translateY(-7px);
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.15);
+  padding:26px;
+  border-radius:20px;
 }
 
 .event-day{
   font-family:'Fraunces',serif;
-  font-size:2.1rem;
+  font-size:1.7rem;
   color:var(--gold-light);
   line-height:1;
 }
 
 .event-month{
-  font-size:.72rem;
-  letter-spacing:.2em;
+  font-size:.68rem;
+  letter-spacing:.16em;
   text-transform:uppercase;
   color:rgba(255,255,255,.65);
-  margin-bottom:22px;
+  margin-bottom:16px;
 }
 
-.event h3{
-  color:#fff;
-  font-size:1.35rem;
-  margin-bottom:10px;
-}
-
-.event p{
-  color:rgba(255,255,255,.75);
-  font-size:.94rem;
-}
+.event h3{color:#fff;font-size:1.2rem;margin-bottom:8px}
+.event p{color:rgba(255,255,255,.75);font-size:.93rem}
 
 /* DON */
-.don{
-  background:var(--white);
-}
+.don{background:var(--white)}
 
-.don-grid{
-  display:grid;
-  grid-template-columns:1fr 1.1fr;
-  gap:70px;
-  align-items:center;
-}
+.don-grid{display:grid;gap:40px}
 
 .don-image{
   width:100%;
-  height:520px;
+  height:300px;
   object-fit:cover;
-  border-radius:30px;
+  border-radius:24px;
   box-shadow:var(--shadow);
 }
 
-.don-list{
-  margin:35px 0 40px;
-}
+.don-list{margin:25px 0 30px}
 
 .don-list li{
   display:flex;
-  gap:14px;
+  gap:12px;
   align-items:flex-start;
-  margin-bottom:16px;
+  margin-bottom:12px;
   color:var(--muted);
-  font-size:.98rem;
+  font-size:.95rem;
 }
 
 .don-list span{
-  flex:0 0 26px;
-  width:26px;
-  height:26px;
+  flex:0 0 24px;
+  width:24px;
+  height:24px;
   border-radius:50%;
   display:grid;
   place-items:center;
   background:var(--green-soft);
   color:var(--green);
-  font-size:.8rem;
+  font-size:.75rem;
   font-weight:700;
 }
 
 .amount-options{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:14px;
-  margin-bottom:22px;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:20px;
 }
 
 .amount-btn{
-  padding:16px;
+  min-height:54px;
   border:1.5px solid #e4e8e4;
   border-radius:14px;
   background:#fbfcfb;
   font-weight:600;
   color:var(--green);
   cursor:pointer;
-  transition:.25s;
 }
 
-.amount-btn:hover,
 .amount-btn.active{
   border-color:var(--gold);
-  background:rgba(201,155,69,.1);
+  background:rgba(201,155,69,.12);
 }
 
-.don-form{
-  background:var(--cream);
-  padding:40px;
-  border-radius:30px;
-  box-shadow:var(--shadow);
-}
-
-.don-success{
-  display:none;
-  margin-top:18px;
-  padding:16px 20px;
-  border-radius:14px;
-  background:var(--green-soft);
-  color:var(--green);
-  font-weight:600;
-}
-
-/* CONTACT */
-.contact-grid{
-  display:grid;
-  grid-template-columns:.9fr 1.1fr;
-  gap:70px;
-  align-items:start;
-}
-
-.contact-item{
-  display:flex;
-  gap:20px;
-  padding:26px;
-  background:#fff;
-  border-radius:20px;
-  box-shadow:0 12px 35px rgba(18,60,43,.07);
-  margin-bottom:18px;
-}
-
-.contact-icon{
-  flex:0 0 52px;
-  width:52px;
-  height:52px;
-  border-radius:16px;
-  display:grid;
-  place-items:center;
-  background:var(--green-soft);
-  color:var(--green);
-  font-size:1.2rem;
-}
-
-.contact-item strong{
-  display:block;
-  color:var(--green);
-  margin-bottom:4px;
-}
-
-.contact-item p{
-  color:var(--muted);
-  font-size:.94rem;
-}
-
+.don-form,
 .form{
-  background:#fff;
-  padding:45px;
-  border-radius:30px;
+  background:var(--cream);
+  padding:26px 20px;
+  border-radius:24px;
   box-shadow:var(--shadow);
 }
 
-.form-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:18px;
-}
+.form-grid{display:grid;gap:0}
 
 label{
   display:block;
   font-size:.82rem;
   font-weight:600;
   color:var(--green);
-  margin-bottom:8px;
+  margin:0 0 7px;
 }
 
 input,textarea,select{
   width:100%;
-  padding:16px 18px;
+  min-height:54px;
+  padding:15px 16px;
   border:1.5px solid #e4e8e4;
   border-radius:14px;
-  background:#fbfcfb;
+  background:#fff;
   font-family:inherit;
-  font-size:.95rem;
+  font-size:1rem;
   color:var(--ink);
   outline:none;
-  margin-bottom:20px;
-  transition:.25s;
+  margin-bottom:18px;
 }
 
 input:focus,textarea:focus,select:focus{
   border-color:var(--gold);
-  box-shadow:0 0 0 5px rgba(201,155,69,.12);
+  box-shadow:0 0 0 4px rgba(201,155,69,.12);
 }
 
-textarea{
-  min-height:150px;
-  resize:vertical;
-}
+textarea{min-height:130px;resize:vertical}
 
-.success{
+.success,
+.don-success{
   display:none;
-  margin-top:18px;
-  padding:16px 20px;
+  margin-top:14px;
+  padding:14px;
   border-radius:14px;
   background:var(--green-soft);
   color:var(--green);
   font-weight:600;
+  font-size:.9rem;
 }
+
+/* CONTACT */
+.contact-grid{display:grid;gap:35px}
+
+.contact-item{
+  display:flex;
+  gap:14px;
+  padding:20px;
+  background:#fff;
+  border-radius:18px;
+  box-shadow:0 10px 28px rgba(18,60,43,.07);
+  margin-bottom:12px;
+}
+
+.contact-icon{
+  flex:0 0 46px;
+  width:46px;
+  height:46px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  background:var(--green-soft);
+  color:var(--green);
+  font-size:1.1rem;
+}
+
+.contact-item strong{
+  display:block;
+  color:var(--green);
+  margin-bottom:2px;
+}
+
+.contact-item p{color:var(--muted);font-size:.92rem}
+
+/* MOBILE ACTION BAR */
+.mobile-bar{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  z-index:1000;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(14px);
+  box-shadow:0 -8px 25px rgba(18,60,43,.12);
+}
+
+.mobile-bar a{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:52px;
+  border-radius:100px;
+  font-size:.9rem;
+  font-weight:700;
+}
+
+.mobile-call{background:var(--green);color:#fff}
+.mobile-don{background:var(--gold);color:#fff}
 
 /* FOOTER */
 .footer{
   background:var(--green-dark);
-  color:rgba(255,255,255,.7);
-  padding:85px 0 30px;
+  color:rgba(255,255,255,.72);
+  padding:60px 0 25px;
 }
 
 .footer-grid{
   display:grid;
-  grid-template-columns:1.4fr 1fr 1fr;
-  gap:55px;
-  padding-bottom:50px;
+  gap:35px;
+  padding-bottom:35px;
   border-bottom:1px solid rgba(255,255,255,.12);
 }
 
 .footer h4{
   color:#fff;
   font-family:'Fraunces',serif;
-  font-size:1.15rem;
-  margin-bottom:20px;
+  font-size:1.05rem;
+  margin-bottom:15px;
 }
 
 .footer a:hover{color:var(--gold-light)}
 
 .footer-bottom{
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:15px;
-  padding-top:25px;
-  font-size:.84rem;
+  padding-top:20px;
+  font-size:.8rem;
+  display:grid;
+  gap:6px;
 }
 
 /* ANIMATION */
 .reveal{
   opacity:0;
-  transform:translateY(45px);
-  transition:.9s cubic-bezier(.2,.7,.2,1);
+  transform:translateY(30px);
+  transition:.7s ease;
 }
 
 .reveal.active{
@@ -780,86 +654,101 @@ textarea{
   transform:translateY(0);
 }
 
-/* RESPONSIVE */
-@media(max-width:1000px){
-  .intro-grid,
-  .contact-grid,
-  .don-grid{grid-template-columns:1fr}
+/* TABLETTE */
+@media(min-width:700px){
+  .container{padding:0 32px}
+  .section{padding:90px 0}
+
+  .hero{
+    min-height:100vh;
+    align-items:center;
+  }
+
+  .hero-inner{padding:150px 0 90px}
+  .hero-actions{grid-template-columns:auto auto;justify-content:start}
+  .hero-cards{grid-template-columns:repeat(3,1fr)}
+
+  .intro-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:60px}
+
+  .intro-main{height:440px}
+  .intro-small{
+    display:block;
+    position:absolute;
+    right:-20px;
+    bottom:-40px;
+    width:200px;
+    height:230px;
+    object-fit:cover;
+    border-radius:20px;
+    border:8px solid var(--cream);
+    box-shadow:var(--shadow);
+  }
+
+  .intro-images{position:relative}
 
   .services-grid,
   .event-grid{grid-template-columns:1fr 1fr}
 
-  .hero-cards{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr}
 
-  .intro-small{right:0;bottom:-35px}
+  .don-grid{grid-template-columns:1fr 1.1fr;align-items:center;gap:50px}
+  .don-image{height:400px}
 
-  .don-image{height:380px}
+  .contact-grid{grid-template-columns:.9fr 1.1fr;gap:50px}
 
-  .g1,.g2,.g3{grid-column:span 6;height:300px}
-  .g4,.g5,.g6,.g9,.g10,.g11{grid-column:span 6;height:260px}
-  .g7,.g8{grid-column:span 6;height:260px}
+  .form-grid{grid-template-columns:1fr 1fr;gap:16px}
+
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr;gap:40px}
 }
 
-@media(max-width:760px){
-  .menu{
-    position:fixed;
-    top:0;
-    right:-100%;
-    width:min(340px,86%);
-    height:100vh;
-    padding:100px 35px;
-    background:var(--green-dark);
-    flex-direction:column;
-    align-items:flex-start;
-    gap:28px;
-    transition:.4s ease;
-    box-shadow:-25px 0 70px rgba(0,0,0,.3);
+/* ORDINATEUR */
+@media(min-width:1000px){
+  .section{padding:110px 0}
+
+  .hero h1{font-size:clamp(3rem,6vw,5.4rem)}
+
+  .hero-actions{gap:16px}
+
+  .intro-main{height:520px}
+  .intro-small{
+    width:250px;
+    height:290px;
+    right:-30px;
+    bottom:-50px;
   }
-
-  .menu.open{right:0}
-
-  .menu a{color:#fff;font-size:1.1rem}
-
-  .burger{display:grid;place-items:center}
-
-  .section{padding:80px 0}
 
   .services-grid,
-  .event-grid,
-  .form-grid,
-  .amount-options{grid-template-columns:1fr}
+  .event-grid{grid-template-columns:repeat(3,1fr)}
 
-  .intro-main{height:380px}
-
-  .intro-small{
-    width:180px;
-    height:220px;
-    bottom:-30px;
+  .gallery-grid{
+    grid-template-columns:repeat(12,1fr);
+    gap:16px;
   }
 
-  .intro-badge{
-    left:0;
-    top:auto;
-    bottom:-40px;
-    padding:20px 24px;
-  }
+  .g1{grid-column:span 5;height:420px}
+  .g2{grid-column:span 4;height:420px}
+  .g3{grid-column:span 3;height:420px}
+  .g4{grid-column:span 4;height:300px}
+  .g5{grid-column:span 4;height:300px}
+  .g6{grid-column:span 4;height:300px}
+  .g7{grid-column:span 6;height:340px}
+  .g8{grid-column:span 6;height:340px}
+  .g9{grid-column:span 4;height:300px}
+  .g10{grid-column:span 4;height:300px}
+  .g11{grid-column:span 4;height:300px}
 
-  .g1,.g2,.g3,.g4,.g5,.g6,.g7,.g8,.g9,.g10,.g11{
-    grid-column:span 12;
-    height:260px;
-  }
+  .don-image{height:500px}
+  .don-form,.form{padding:42px}
 
-  .don-form,
-  .form{padding:28px}
-
-  .footer-grid{grid-template-columns:1fr}
+  .mobile-bar{display:none}
+  body{padding-bottom:0}
 }
 </style>
 </head>
 
 <body>
 
-<header class="header" id="header">
+<header class="header">
   <div class="container nav">
     <a href="#accueil" class="brand">
       <div class="brand-mark">✝</div>
@@ -869,20 +758,21 @@ textarea{
       </div>
     </a>
 
-    <nav class="menu" id="menu">
-      <a href="#accueil">Accueil</a>
-      <a href="#apropos">À propos</a>
-      <a href="#cultes">Cultes</a>
-      <a href="#galerie">Galerie</a>
-      <a href="#evenements">Événements</a>
-      <a href="#don">Faire un don</a>
-      <a href="#contact">Contact</a>
-    </nav>
-
-    <a href="#don" class="header-cta">Faire un don</a>
     <button class="burger" id="burger" aria-label="Ouvrir le menu">☰</button>
   </div>
 </header>
+
+<nav class="menu" id="menu">
+  <button class="menu-close" id="menuClose" aria-label="Fermer le menu">✕</button>
+
+  <a href="#accueil">Accueil</a>
+  <a href="#apropos">À propos</a>
+  <a href="#cultes">Cultes</a>
+  <a href="#galerie">Galerie</a>
+  <a href="#evenements">Événements</a>
+  <a href="#don">Faire un don</a>
+  <a href="#contact">Contact</a>
+</nav>
 
 <section class="hero" id="accueil">
   <div class="hero-image"></div>
@@ -895,12 +785,12 @@ textarea{
     </h1>
 
     <p>
-      L’Église La Source de Bénédiction est un lieu de prière, de louange, d’enseignement biblique et de communion fraternelle. Vous êtes chaleureusement accueilli.
+      L’Église La Source de Bénédiction est un lieu de prière, de louange, d’enseignement biblique et de communion fraternelle.
     </p>
 
     <div class="hero-actions">
       <a href="#don" class="btn btn-gold">Faire un don</a>
-      <a href="#cultes" class="btn btn-light">Découvrir nos cultes</a>
+      <a href="#cultes" class="btn btn-light">Nos cultes</a>
     </div>
 
     <div class="hero-cards">
@@ -935,14 +825,14 @@ textarea{
       <div class="eyebrow">Qui sommes-nous</div>
       <h2>Une église centrée sur Christ et tournée vers les personnes.</h2>
       <p class="lead">
-        Nous croyons à la puissance de la Parole de Dieu, à l’importance de la prière et à la beauté d’une communauté unie. Notre désir est que chaque personne trouve un accueil sincère, un accompagnement spirituel et une place dans la famille de Dieu.
+        Nous croyons à la puissance de la Parole de Dieu, à l’importance de la prière et à la beauté d’une communauté unie.
       </p>
 
       <div class="quote">
         « La Source de Bénédiction existe pour faire connaître Jésus-Christ et être une bénédiction pour les familles et la communauté. »
       </div>
 
-      <a href="#contact" class="btn btn-dark" style="margin-top:38px">Planifier une visite</a>
+      <a href="#contact" class="btn btn-dark" style="margin-top:28px">Planifier une visite</a>
     </div>
   </div>
 </section>
@@ -953,7 +843,7 @@ textarea{
       <div class="eyebrow">Nos rendez-vous</div>
       <h2>Cultes, prières et enseignements</h2>
       <p class="lead">
-        Rejoignez-nous pour adorer le Seigneur, approfondir sa Parole et grandir dans la foi avec d’autres membres.
+        Rejoignez-nous pour adorer le Seigneur, approfondir sa Parole et grandir dans la foi.
       </p>
     </div>
 
@@ -961,19 +851,19 @@ textarea{
       <article class="service reveal">
         <div class="service-icon">📖</div>
         <h3>Culte dominical</h3>
-        <p>Chaque dimanche à 9h00, nous célébrons le Seigneur à travers la louange, la prière et l’enseignement de sa Parole.</p>
+        <p>Chaque dimanche à 9h00, louange, prière et enseignement de la Parole de Dieu.</p>
       </article>
 
       <article class="service reveal">
         <div class="service-icon">🙏</div>
         <h3>Soirée de prière</h3>
-        <p>Chaque mercredi à 18h00, un temps d’intercession pour les familles, l’église, la ville et les besoins de chacun.</p>
+        <p>Chaque mercredi à 18h00, intercession pour les familles, l’église et la nation.</p>
       </article>
 
       <article class="service reveal">
         <div class="service-icon">👥</div>
         <h3>Jeunesse et familles</h3>
-        <p>Des rencontres dédiées aux jeunes, aux couples et aux familles pour renforcer la foi et les relations chrétiennes.</p>
+        <p>Rencontres pour les jeunes, les couples et les familles afin de renforcer la foi.</p>
       </article>
     </div>
   </div>
@@ -985,7 +875,7 @@ textarea{
       <div class="eyebrow">Notre communauté</div>
       <h2>Quelques moments de vie d’église</h2>
       <p class="lead">
-        Louange, prière, enseignement, communion et service : voici quelques images de notre église.
+        Louange, prière, enseignement, communion et service.
       </p>
     </div>
 
@@ -1046,14 +936,14 @@ textarea{
       <div class="eyebrow">Soutenir l’église</div>
       <h2>Faites un don pour l’œuvre de Dieu</h2>
       <p class="lead">
-        Votre don contribue aux cultes, à l’évangélisation, à l’aide aux familles, aux activités des jeunes et au développement de l’Église La Source de Bénédiction.
+        Votre don contribue aux cultes, à l’évangélisation, à l’aide aux familles et aux activités des jeunes.
       </p>
 
       <ul class="don-list">
         <li><span>1</span> Soutenir les cultes et l’enseignement biblique</li>
-        <li><span>2</span> Aider les familles et les personnes dans le besoin</li>
+        <li><span>2</span> Aider les familles dans le besoin</li>
         <li><span>3</span> Financer les activités de la jeunesse</li>
-        <li><span>4</span> Participer à l’évangélisation et aux projets de l’église</li>
+        <li><span>4</span> Participer aux projets de l’église</li>
       </ul>
 
       <img class="don-image" src="images/4.jpg" alt="Soutenir l’Église La Source de Bénédiction">
@@ -1061,7 +951,7 @@ textarea{
 
     <form class="don-form reveal" id="donForm">
       <div class="eyebrow">Formulaire de don</div>
-      <h2 style="font-size:1.9rem;margin-bottom:25px">Choisissez votre contribution</h2>
+      <h2 style="font-size:1.7rem;margin-bottom:20px">Choisissez votre contribution</h2>
 
       <div class="amount-options">
         <button type="button" class="amount-btn" data-amount="5">5 $</button>
@@ -1093,13 +983,13 @@ textarea{
         <option value="en-personne">Don en personne à l’église</option>
       </select>
 
-      <label for="donMessage">Message ou intention de prière (facultatif)</label>
+      <label for="donMessage">Message ou intention de prière</label>
       <textarea id="donMessage" placeholder="Écrivez ici..."></textarea>
 
       <button type="submit" class="btn btn-gold">Faire un don</button>
 
       <div class="don-success" id="donSuccess">
-        Merci pour votre générosité ! Votre demande de don a été enregistrée. Nous vous contacterons pour finaliser le paiement.
+        Merci pour votre générosité ! Votre demande de don a été enregistrée.
       </div>
     </form>
   </div>
@@ -1111,7 +1001,7 @@ textarea{
       <div class="eyebrow">Contact</div>
       <h2>Nous serions heureux de vous accueillir</h2>
       <p class="lead">
-        Pour une visite, une demande de prière ou des informations sur nos activités, contactez-nous.
+        Pour une visite, une demande de prière ou des informations, contactez-nous.
       </p>
 
       <div class="contact-item">
@@ -1161,7 +1051,7 @@ textarea{
       <button type="submit" class="btn btn-dark">Envoyer le message</button>
 
       <div class="success" id="success">
-        Merci ! Votre message a bien été envoyé. Nous vous répondrons bientôt.
+        Merci ! Votre message a bien été envoyé.
       </div>
     </form>
   </div>
@@ -1171,16 +1061,14 @@ textarea{
   <div class="container">
     <div class="footer-grid">
       <div>
-        <div class="brand" style="margin-bottom:20px">
+        <div class="brand" style="margin-bottom:18px">
           <div class="brand-mark">✝</div>
           <div class="brand-text">
             <strong style="color:#fff">La Source de Bénédiction</strong>
             <span>Église • Kinshasa</span>
           </div>
         </div>
-        <p>
-          Une communauté chrétienne dédiée à la prière, à la Parole de Dieu, à la louange et au service des familles.
-        </p>
+        <p>Une communauté chrétienne dédiée à la prière, à la Parole de Dieu, à la louange et au service des familles.</p>
       </div>
 
       <div>
@@ -1213,41 +1101,38 @@ textarea{
   </div>
 </footer>
 
+<div class="mobile-bar">
+  <a href="tel:+243000000000" class="mobile-call">📞 Appeler</a>
+  <a href="#don" class="mobile-don">❤ Faire un don</a>
+</div>
+
 <script>
-const header = document.getElementById("header");
 const burger = document.getElementById("burger");
 const menu = document.getElementById("menu");
+const menuClose = document.getElementById("menuClose");
 
-window.addEventListener("scroll", () => {
-  header.classList.toggle("scrolled", window.scrollY > 50);
-});
-
-burger.addEventListener("click", () => {
-  menu.classList.toggle("open");
-});
+burger.addEventListener("click", () => menu.classList.add("open"));
+menuClose.addEventListener("click", () => menu.classList.remove("open"));
 
 document.querySelectorAll(".menu a").forEach(link => {
-  link.addEventListener("click", () => {
-    menu.classList.remove("open");
-  });
+  link.addEventListener("click", () => menu.classList.remove("open"));
 });
 
 const revealItems = document.querySelectorAll(".reveal");
 
 const observer = new IntersectionObserver(entries => {
   entries.forEach(item => {
-    if (item.isIntersecting) {
+    if(item.isIntersecting){
       item.target.classList.add("active");
       observer.unobserve(item.target);
     }
   });
-}, { threshold: .15 });
+}, { threshold:.12 });
 
 revealItems.forEach(item => observer.observe(item));
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-/* Formulaire de don */
 const amountButtons = document.querySelectorAll(".amount-btn");
 const montantInput = document.getElementById("montant");
 
@@ -1294,7 +1179,6 @@ document.getElementById("donForm").addEventListener("submit", function(event){
   }, 8000);
 });
 
-/* Formulaire de contact */
 document.getElementById("contactForm").addEventListener("submit", function(event){
   event.preventDefault();
 
